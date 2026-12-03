@@ -1,21 +1,43 @@
-import React from 'react'
-import { Link } from 'react-router-dom';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import "./SetEmailPage.css";
 
 const SetEmailPage = () => {
+    const [email, setEmail] = useState('');
+    const navigate = useNavigate();
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        
+        // Extra check to prevent users from just typing spaces
+        if (!email.trim()) return;
+
+        // Runs ONLY when the email field is valid and filled
+        navigate('/ChatPage');
+    };
+
     return (
-        <>
         <div className="main-container">
             <div className="middle-box">
-                <h1 className='middle-section-title'>Set Up Your Email</h1>
-                <p>Add Email</p>
-                <input type="text" className="email-inp" placeholder='Add you Email' required/>
-                <br />
-                <Link to="/ChatPage"><button className="confir-btn">Confirm & Proceed</button></Link>
+                {/* Wrap the input and button INSIDE the form */}
+                <form onSubmit={handleSubmit}>
+                    <h1 className='middle-section-title'>Set Up Your Email</h1>
+                    <p>Add Email</p>
+                    <input
+                        className='email-inp'
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        required
+                    />
+                    <br />
+                    <button className="confir-btn" type="submit">
+                        Confirm & Proceed
+                    </button>
+                </form>
             </div>
         </div>
-        </>
-    )
-}
+    );
+};
 
-export default SetEmailPage
+export default SetEmailPage;
